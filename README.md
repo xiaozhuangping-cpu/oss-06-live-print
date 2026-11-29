@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" width="120" alt="logo" /></p>
+
 # 开源小系统 06 · 虚拟打印工坊（直播互动打印机）
 
 > 观众点赞 / 评论 / 送礼 → 排队 → 3D 打印机逐层「打印」出带头像昵称的徽章 → 机械臂取件 → 传送带展示。
@@ -91,6 +93,8 @@ python3 -m venv .venv-tts && .venv-tts/bin/pip install edge-tts
 - 请遵守直播平台的规则；无人直播可能被限流。
 
 ## 🤖 关于代码
+
+Logo 由 Google Gemini 生成。
 
 本项目的全部代码（3D 场景、排队调度、特效、服务端、测试、README）由 **Anthropic 的 Claude Opus 5.5**（模型 ID：`claude-opus-5-5`）在 [Claude Code](https://claude.com/claude-code) 中生成；背景图和小熊、机器人动作图由 AI 出图。作者负责提出需求、确定玩法和美术方向、审核和实测。
 
