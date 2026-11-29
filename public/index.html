@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>虚拟打印机 · 直播互动 MVP</title>
+  <script>
+    // ?live=1 直播输出；?layout=pc 电脑横屏 16:9（默认手机竖屏 9:16）
+    { const q = new URLSearchParams(location.search), c = document.documentElement.classList;
+      if (q.get('live') === '1') c.add('live-output');
+      c.add(q.get('layout') === 'pc' ? 'layout-pc' : 'layout-phone');
+      // ?safe=N：四边各留 N% 边缘留白（0~15），直播伴侣 / 手机把画面放大裁边时，面板和取景整体往中间收，不被挡
+      const safe = Math.min(15, Math.max(0, Number(q.get('safe')) || 0));
+      if (safe) { c.add('has-safe'); document.documentElement.style.setProperty('--safe', String(safe)); }
+      // ?guides=1：显示四角校准标记和 5% / 10% 刻度，用来对照直播伴侣预览和手机画面被裁了多少
+      if (q.get('guides') === '1') c.add('show-guides'); }
+  </script>
+  <link rel="stylesheet" href="style.css" />
+  <script src="offline-clock.js"></script>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <!-- 推流时用 OBS / 直播伴侣「窗口捕获」只框住 #stage（手机 9:16 / 电脑 ?layout=pc 16:9） -->
+  <main id="stage">
+    <div id="hud">
+      <div class="vignette"></div>
+      <div class="led">
+        <div id="led-queue">当前排队：0人</div>
+        <div id="led-printing">等待打印…</div>
+      </div>
+      <div class="rules">
+        <section id="rules-paid"><h4>礼物打印插队</h4><ul></ul></section>
+        <section id="rules-free"><h4>互动打印排队</h4><ul></ul></section>
+      </div>
+      <div id="floats"></div>
+      <div id="energy"><span>点赞能量</span><b><i></i></b><em>0/500</em></div>
+      <div id="thanks" class="thanks"></div>
+      <div id="welcome" class="welcome"></div>
+    </div>
+    <div id="guides" aria-hidden="true">
+      <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+      <i class="g l5"></i><i class="g l10"></i><i class="g r5"></i><i class="g r10"></i>
+      <i class="g t5"></i><i class="g t10"></i><i class="g b5"></i><i class="g b10"></i>
+      <b class="info"></b>
+    </div>
+  </main>
+  <aside id="sim"></aside>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

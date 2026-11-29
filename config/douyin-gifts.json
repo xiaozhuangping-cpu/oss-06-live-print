@@ -1,0 +1,5 @@
+{
+  "_说明": "sec_gift_id → gifts.js 里的 giftId。官方文档没有公开礼物 ID 表：开播后看 data/unknown-gifts.log，把出现过的 sec_gift_id 按单价认出是哪个礼物，填到 map 里，重启生效。未填的礼物按单价兜底：≥100抖币 → coin100，≥5抖币 → coin5，其余 → xiaoxinxin。",
+  "map": {
+  }
+}

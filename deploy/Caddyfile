@@ -1,0 +1,14 @@
+# Caddy 会自动为 DOMAIN 申请并续期 Let's Encrypt 证书（域名需已解析到本机，80/443 端口放行）
+{$DOMAIN} {
+	encode gzip
+
+	# SSE 长连接：立即刷新，不缓冲
+	reverse_proxy app:5178 {
+		flush_interval -1
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

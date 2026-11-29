@@ -1,0 +1,34 @@
+# 一键部署：app（玩法服务）+ caddy（自动申请 HTTPS 证书、反向代理）
+# 用法：在服务器上执行 ./scripts/deploy.sh，或手动：DOMAIN=你的域名 docker compose up -d --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "5178"
+    volumes:
+      - ./config:/app/config # 礼物映射 douyin-gifts.json，改完 docker compose restart app
+      - ./data:/app/data # 未知礼物日志 unknown-gifts.log
+      - ./public/assets:/app/public/assets # 背景图、演示头像，换背景图不用重新构建
+    expose:
+      - "5178"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?请设置 DOMAIN，例如 DOMAIN=print.example.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

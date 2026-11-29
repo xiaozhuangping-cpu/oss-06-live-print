@@ -1,0 +1,11 @@
+.env
+data/
+node_modules/
+dist/
+
+.venv-tts/
+release/
+
+# 本地生成的语音（edge-tts 商用授权不明确，不提交）
+public/assets/voice/
+.DS_Store

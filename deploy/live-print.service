@@ -1,0 +1,20 @@
+# 不用 Docker 时的进程守护（systemd）。
+#   sudo cp deploy/live-print.service /etc/systemd/system/
+#   改 WorkingDirectory 为实际路径，然后：
+#   sudo systemctl daemon-reload && sudo systemctl enable --now live-print
+#   查看日志：journalctl -u live-print -f
+[Unit]
+Description=live-print 抖音直播虚拟打印机玩法
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/live-print
+ExecStart=/usr/bin/env node server.js
+Restart=always
+RestartSec=3
+User=www-data
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

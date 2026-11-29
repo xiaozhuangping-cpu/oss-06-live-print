@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>虚拟打印工坊 · 控制台</title><link rel="stylesheet" href="control.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="top"><div class="brand"><span class="mark">P<span>.</span></span><div><strong>虚拟打印工坊</strong><small>LIVE PRINT STUDIO</small></div></div><div class="connection"><i id="status-dot"></i><span id="service-status" role="status">正在连接本地服务</span></div></header>
+    <section class="intro"><div><p class="eyebrow">YOUR LIVE STUDIO / 01</p><h1>准备好，<br>开始你的直播<span>。</span></h1><p class="description">把观众的互动，变成一场现场打印。</p></div><div class="stamp" aria-hidden="true"><span>LIVE</span><b>PRINT</b><small>STUDIO · 01</small></div></section>
+    <section class="workbench" aria-label="直播准备">
+      <div class="section-heading"><div><p class="eyebrow">GET STARTED</p><h2>直播准备</h2></div><span class="hint">跟随下面的步骤开始</span></div>
+
+      <article class="step"><span class="number">01</span>
+        <div class="step-content">
+          <h3>连接直播互动</h3>
+          <p>互动通过 POST /event 或抖音开放平台官方推送接入（见 README「接入真实互动」）。</p>
+          <a href="https://live.douyin.com/" target="_blank" rel="noopener noreferrer" class="text-link">打开抖音直播间 ↗</a>
+          <div class="counters" aria-label="本页打开以来收到的互动">
+            <div><b id="c-like">0</b><span>点赞</span></div>
+            <div><b id="c-comment">0</b><span>评论</span></div>
+            <div><b id="c-gift">0</b><span>礼物</span></div>
+            <div><b id="c-enter">0</b><span>进场</span></div>
+            <div><b id="c-follow">0</b><span>粉丝团</span></div>
+            <div><b id="c-social">0</b><span>关注分享</span></div>
+          </div>
+          <ol id="recent" class="recent" aria-label="最近的互动"><li class="empty">还没有收到互动。直播间有人点赞、评论或送礼后会显示在这里。</li></ol>
+          <p id="session-line" class="note" hidden></p>
+        </div>
+        <div class="state"><span class="state-label">互动状态</span><strong id="event-status"><i class="pill idle"></i>等待互动数据</strong><small id="last-event">尚未收到互动</small><small class="muted">计数从打开本页开始</small></div>
+      </article>
+
+      <article class="step"><span class="number">02</span>
+        <div class="step-content">
+          <h3>添加直播画面</h3>
+          <p>在支持网页来源的软件中粘贴地址；窗口采集建议双击产品目录中的「打开直播画面」脚本，使用无地址栏窗口。下面的选项会直接写进地址里。</p>
+          <div class="options">
+            <label>画面尺寸<select id="opt-layout"><option value="">手机竖屏 9:16</option><option value="pc">电脑横屏 16:9</option></select></label>
+            <label>边缘留白<select id="opt-safe"><option value="">不留白</option><option value="4">4%（轻微被裁）</option><option value="8">8%（明显被裁）</option><option value="12">12%</option></select></label>
+            <label class="check"><input type="checkbox" id="opt-guides">显示校准标记（对照直播伴侣 / 手机看裁了多少，校准完关掉）</label>
+            <label>时段<select id="opt-time"><option value="">自动（18 点后夜晚）</option><option value="day">白天</option><option value="night">夜晚</option></select></label>
+            <label>画质<select id="opt-quality"><option value="">高清</option><option value="low">轻量（电脑较卡时）</option></select></label>
+            <label>同一观众免费打印间隔<select id="opt-cooldown"><option value="">15 秒（推荐）</option><option value="60">60 秒（人多刷屏时）</option><option value="5">5 秒</option><option value="0">不限制（自己测试用）</option></select></label>
+            <label>限时挑战<select id="opt-challenge"><option value="">自动发起</option><option value="0">关闭</option></select></label>
+            <label class="check"><input type="checkbox" id="opt-bgm" checked>背景音乐</label>
+            <label class="range">音量<input type="range" id="opt-vol" min="0.03" max="0.5" step="0.01" value="0.2"><em id="opt-vol-v">20</em></label>
+          </div>
+          <div class="address-row"><input id="output-url" aria-label="直播画面地址" readonly><button id="copy" class="secondary">复制地址</button></div>
+          <p id="copy-message" class="note" role="status">推荐竖屏 1080 × 1920 · 高清画质</p>
+        </div>
+        <div class="actions"><button id="open-output" class="primary">浏览器预览 <span>↗</span></button><button id="open-perf" class="ghost">带帧率检测预览</button><small>预览窗口可能显示地址栏；帧率检测只用来自查，推流时不要带</small></div>
+      </article>
+
+      <article class="step"><span class="number">03</span>
+        <div class="step-content">
+          <h3>测试一下</h3>
+          <p>不用开播也能检查画面：发一条测试互动，直播画面（预览或直播伴侣里）应该马上有反应。测试数据会进今天的榜单和张数，测完可以在下一步清零。</p>
+          <div class="test-row">
+            <button class="chip" data-test="like">👍 点赞 ×20</button>
+            <button class="chip" data-test="style">🐱 评论「猫耳」</button>
+            <button class="chip" data-test="c666">💬 评论 666</button>
+            <button class="chip" data-test="gift">💗 小心心</button>
+            <button class="chip" data-test="big">👑 100 抖币礼物</button>
+            <button class="chip" data-test="energy">⚡ 点赞满能量</button>
+          </div>
+          <div class="key-row" id="key-row" hidden><input id="admin-key" type="password" placeholder="服务设置了管理密钥：在这里输入（只存在本机浏览器）" aria-label="管理密钥"></div>
+          <p id="test-message" class="note" role="status"></p>
+        </div>
+        <div class="state"><span class="state-label">画面在线</span><strong id="clients">—</strong><small>打开着的直播画面数量</small></div>
+      </article>
+
+      <article class="step"><span class="number">04</span>
+        <div class="step-content">
+          <h3>今日数据</h3>
+          <p>今天给观众打印的张数（里程碑纪念款按它触发）和礼物榜前三名。数据保存在本机浏览器里，第二天自动清零；用直播伴侣的网页来源时，它有自己独立的一份。</p>
+          <ol id="top3" class="top3"><li class="empty">今天还没有人送礼。</li></ol>
+          <div class="reset-row"><button id="reset-rank" class="ghost">清零今日榜单</button><button id="reset-count" class="ghost">清零今日张数</button></div>
+        </div>
+        <div class="state"><span class="state-label">今日已打印</span><strong id="today-count">0 张</strong><small id="next-milestone">下一个纪念款：第 100 张</small></div>
+      </article>
+
+      <article class="step"><span class="number">05</span><div class="step-content"><h3>在直播伴侣中开播</h3><p>添加网页来源或采集直播画面窗口，检查画面和声音后，在直播伴侣中自行开始直播。</p></div><div class="state"><span class="state-label">输出比例</span><strong>9 : 16</strong><small>直播竖屏</small></div></article>
+    </section>
+    <footer><span>LIVE PRINT STUDIO <b>✳</b> 为每一次互动留下印记</span><span>关闭启动窗口即可停止本地服务</span></footer>
+  </main>
+  <script type="module" src="control.js"></script>
+</body></html>
